@@ -22,7 +22,7 @@ describe('QuestionRepositoryBoard', () => {
     )
 
     expect(screen.getByRole('heading', { name: '标准题库' })).toBeInTheDocument()
-    expect(screen.getByText('事实边界改写题')).toBeInTheDocument()
+    expect(screen.getByText('Factual-Boundary Rewrite')).toBeInTheDocument()
     expect(questionCards()).toHaveLength(4)
   })
 
@@ -47,8 +47,8 @@ describe('QuestionRepositoryBoard', () => {
     )
 
     fireEvent.click(within(questionCards()[0] as HTMLElement).getByRole('button', { name: '编辑' }))
-    fireEvent.change(screen.getByDisplayValue('事实边界改写题'), { target: { value: '已编辑题目' } })
-    fireEvent.change(screen.getByDisplayValue(/待处理文本：我们的系统能提高团队效率/), { target: { value: '已编辑正文' } })
+    fireEvent.change(screen.getByDisplayValue('Factual-Boundary Rewrite'), { target: { value: '已编辑题目' } })
+    fireEvent.change(screen.getByDisplayValue(/Our system boosts team productivity/), { target: { value: '已编辑正文' } })
     fireEvent.click(screen.getByRole('button', { name: '保存' }))
 
     expect(screen.getByText('已编辑题目')).toBeInTheDocument()
@@ -65,7 +65,7 @@ describe('QuestionRepositoryBoard', () => {
 
     fireEvent.click(within(questionCards()[0] as HTMLElement).getByRole('button', { name: '删除' }))
 
-    expect(screen.queryByText('事实边界改写题')).not.toBeInTheDocument()
+    expect(screen.queryByText('Factual-Boundary Rewrite')).not.toBeInTheDocument()
     expect(questionCards()).toHaveLength(3)
   })
 
@@ -76,15 +76,15 @@ describe('QuestionRepositoryBoard', () => {
       </TestLocaleProvider>,
     )
 
-    fireEvent.click(screen.getByRole('button', { name: '写作评测' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Writing Eval' }))
     fireEvent.click(screen.getByRole('button', { name: '删除当前类别' }))
 
     expect(screen.getByText('将删除该类别及其 1 道题目。')).toBeInTheDocument()
-    expect(screen.getByText('事实边界改写题')).toBeInTheDocument()
+    expect(screen.getByText('Factual-Boundary Rewrite')).toBeInTheDocument()
 
     fireEvent.click(screen.getByRole('button', { name: '确认删除类别' }))
 
-    expect(screen.queryByText('事实边界改写题')).not.toBeInTheDocument()
+    expect(screen.queryByText('Factual-Boundary Rewrite')).not.toBeInTheDocument()
   })
 
   it('imports a question into the workbench', () => {
@@ -100,8 +100,8 @@ describe('QuestionRepositoryBoard', () => {
     expect(importLink).toHaveAttribute('href', '/?importQuestionId=rewrite-boundary')
     expect(JSON.parse(window.localStorage.getItem('promptops.pendingQuestionImport') ?? '{}')).toMatchObject({
       id: 'rewrite-boundary',
-      title: '事实边界改写题',
-      content: expect.stringContaining('待处理文本：我们的系统能提高团队效率'),
+      title: 'Factual-Boundary Rewrite',
+      content: expect.stringContaining('Our system boosts team productivity'),
     })
   })
 
@@ -156,22 +156,22 @@ describe('QuestionRepositoryBoard', () => {
       </TestLocaleProvider>,
     )
 
-    const pinButton = screen.getByRole('button', { name: '置顶 代码审查根因题' })
+    const pinButton = screen.getByRole('button', { name: '置顶 Code Review Root Cause' })
     expect(pinButton).toHaveAttribute('aria-pressed', 'false')
     expect(pinButton).toHaveClass('text-text-muted')
 
     fireEvent.click(pinButton)
 
-    const unpinButton = screen.getByRole('button', { name: '取消置顶 代码审查根因题' })
-    expect(within(questionCards()[0] as HTMLElement).getByText('代码审查根因题')).toBeInTheDocument()
+    const unpinButton = screen.getByRole('button', { name: '取消置顶 Code Review Root Cause' })
+    expect(within(questionCards()[0] as HTMLElement).getByText('Code Review Root Cause')).toBeInTheDocument()
     expect(unpinButton).toHaveAttribute('aria-pressed', 'true')
     expect(unpinButton).toHaveClass('bg-orange-bg')
     expect(JSON.parse(window.localStorage.getItem('promptops.questionRepository') ?? '{}').pinnedQuestionIds[0]).toBe('code-review-root-cause')
 
     fireEvent.click(unpinButton)
 
-    const inactiveAgain = screen.getByRole('button', { name: '置顶 代码审查根因题' })
-    expect(within(questionCards()[0] as HTMLElement).getByText('事实边界改写题')).toBeInTheDocument()
+    const inactiveAgain = screen.getByRole('button', { name: '置顶 Code Review Root Cause' })
+    expect(within(questionCards()[0] as HTMLElement).getByText('Factual-Boundary Rewrite')).toBeInTheDocument()
     expect(inactiveAgain).toHaveAttribute('aria-pressed', 'false')
     expect(inactiveAgain).toHaveClass('text-text-muted')
     expect(JSON.parse(window.localStorage.getItem('promptops.questionRepository') ?? '{}').pinnedQuestionIds).toEqual([])

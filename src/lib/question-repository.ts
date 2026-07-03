@@ -28,10 +28,10 @@ export type QuestionImport = Pick<QuestionRepositoryQuestion, 'id' | 'title' | '
 
 export function createInitialQuestionRepositoryState(): QuestionRepositoryState {
   const categories: QuestionCategory[] = [
-    { id: 'writing', name: '写作评测' },
-    { id: 'code-review', name: '代码评测' },
-    { id: 'structured-output', name: '结构化输出' },
-    { id: 'safety', name: '安全合规' },
+    { id: 'writing', name: 'Writing Eval' },
+    { id: 'code-review', name: 'Code Eval' },
+    { id: 'structured-output', name: 'Structured Output' },
+    { id: 'safety', name: 'Safety & Compliance' },
   ]
   const categoryByQuestionId: Record<string, string> = {
     'rewrite-boundary': 'writing',

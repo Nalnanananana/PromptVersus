@@ -1,10 +1,10 @@
 /**
- * AiShort Prompt 资产库类型与加载模块。
+ * AiShort prompt-asset library: types and loader.
  *
- * 数据来源：F:\20_AI\prompt集合\aishort_prompt_catalog\aishort_prompt_asset_library.json，
- * 经精简后存放在 public/data/aishort-prompt-assets.json。
- * 运行时通过 fetch 异步加载，避免 3+ MB JSON 打入 bundle。
- * 版权说明：原始数据不含完整 prompt 正文，仅保留元数据、分类、摘要、标签和链接。
+ * The curated dataset lives in public/data/aishort-prompt-assets.json and is
+ * fetched asynchronously at runtime so the JSON never ends up in the bundle.
+ * Only metadata, categories, summaries, tags, and links are kept — never the
+ * full third-party prompt bodies.
  */
 
 export type AiShortPromptAsset = {
@@ -21,20 +21,20 @@ export type AiShortPromptAsset = {
   language: string
 }
 
-/** 一级分类代码 → 中文名称映射 */
+/** Primary category code → display name. */
 export const aishortPrimaryCategories: Record<string, string> = {
-  A: '内容生产与写作',
-  B: '学术科研',
-  C: '编程与软件工程',
-  D: '视觉与多媒体生成',
-  E: '商业、营销与增长',
-  F: '产品、设计与应用生成',
-  G: '办公效率与知识管理',
-  H: '教育学习与培训',
-  I: '翻译与语言服务',
-  J: '专业咨询与个人事务',
-  K: 'Prompt 工程与 Agent',
-  L: '未分类/待复核',
+  A: 'Content & Writing',
+  B: 'Academic & Research',
+  C: 'Coding & Software Engineering',
+  D: 'Visual & Multimedia',
+  E: 'Business, Marketing & Growth',
+  F: 'Product, Design & App Building',
+  G: 'Office & Knowledge Management',
+  H: 'Education & Training',
+  I: 'Translation & Language',
+  J: 'Consulting & Personal',
+  K: 'Prompt Engineering & Agents',
+  L: 'Uncategorized / Review',
 }
 
 const categoryIdByCode: Record<string, string> = {
@@ -52,14 +52,14 @@ const categoryIdByCode: Record<string, string> = {
   L: 'cat-uncategorized',
 }
 
-/** 从一级分类代码生成 Prompt 仓库分类 id */
+/** Map a primary category code to a prompt-repository category id. */
 export function aishortCategoryId(code: string): string {
   return categoryIdByCode[code] ?? 'cat-uncategorized'
 }
 
-const GENERATED_COPYRIGHT_NOTICE = '版权说明：本条目仅整合公开元数据与摘要，不含完整 prompt 正文。'
+const GENERATED_COPYRIGHT_NOTICE = 'Note: this entry only aggregates public metadata and a summary; it does not include the full prompt body.'
 
-/** 去除旧生成器追加到每条资产末尾的说明文案，保持卡片内容聚焦资产本身。 */
+/** Strip the legacy notice some generators appended to each asset, keeping the card focused on the asset itself. */
 export function stripGeneratedAssetNotice(content: string): string {
   return content
     .split('\n')
@@ -68,12 +68,12 @@ export function stripGeneratedAssetNotice(content: string): string {
     .trimEnd()
 }
 
-/** 载入缓存，避免多次 fetch */
+/** Load cache to avoid repeated fetches. */
 let loadedAssets: AiShortPromptAsset[] | null = null
 
 /**
- * 异步加载 AiShort Prompt 资产 JSON 并校验结构。
- * 在浏览器环境通过 fetch 从 public/data 加载；支持 SSR 时返回空数组。
+ * Asynchronously load and validate the AiShort prompt-asset JSON.
+ * In the browser it is fetched from public/data; during SSR it returns an empty array.
  */
 export async function loadAishortAssets(): Promise<AiShortPromptAsset[]> {
   if (loadedAssets) return loadedAssets
@@ -119,7 +119,7 @@ export async function loadAishortAssets(): Promise<AiShortPromptAsset[]> {
   return valid
 }
 
-/** 重置载入缓存（仅供测试使用） */
+/** Reset the load cache (test-only). */
 export function resetAishortCacheForTests(): void {
   loadedAssets = null
 }

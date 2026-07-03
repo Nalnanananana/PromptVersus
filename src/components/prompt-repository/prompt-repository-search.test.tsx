@@ -131,6 +131,6 @@ describe('PromptRepositoryBoard search and pagination for large asset set', () =
     )
 
     // 初始默认工程示例仍可用
-    expect(screen.getByText('文章重写工程化 Prompt')).toBeInTheDocument()
+    expect(screen.getByText('Article Rewrite — Engineered Prompt')).toBeInTheDocument()
   })
 })

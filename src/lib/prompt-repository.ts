@@ -32,20 +32,20 @@ export type PromptImport = Pick<PromptRepositoryPrompt, 'id' | 'title' | 'conten
 export function createInitialPromptRepositoryState(): PromptRepositoryState {
   const categories: PromptCategory[] = [
     // 保留旧分类，避免用户已有工作流和旧导入数据失效。
-    { id: 'writing', name: '写作' },
-    { id: 'code-review', name: '代码审查' },
-    { id: 'cat-writing', name: '内容生产与写作' },
-    { id: 'cat-academic', name: '学术科研' },
-    { id: 'cat-code', name: '编程与软件工程' },
-    { id: 'cat-multimodal', name: '视觉与多媒体生成' },
-    { id: 'cat-business', name: '商业、营销与增长' },
-    { id: 'cat-product', name: '产品、设计与应用生成' },
-    { id: 'cat-office', name: '办公效率与知识管理' },
-    { id: 'cat-education', name: '教育学习与培训' },
-    { id: 'cat-translation', name: '翻译与语言服务' },
-    { id: 'cat-personal', name: '专业咨询与个人事务' },
-    { id: 'cat-prompt-engineering', name: 'Prompt 工程与 Agent' },
-    { id: 'cat-uncategorized', name: '未分类/待复核' },
+    { id: 'writing', name: 'Writing' },
+    { id: 'code-review', name: 'Code Review' },
+    { id: 'cat-writing', name: 'Content & Writing' },
+    { id: 'cat-academic', name: 'Academic & Research' },
+    { id: 'cat-code', name: 'Coding & Software Engineering' },
+    { id: 'cat-multimodal', name: 'Visual & Multimedia' },
+    { id: 'cat-business', name: 'Business, Marketing & Growth' },
+    { id: 'cat-product', name: 'Product, Design & App Building' },
+    { id: 'cat-office', name: 'Office & Knowledge Management' },
+    { id: 'cat-education', name: 'Education & Training' },
+    { id: 'cat-translation', name: 'Translation & Language' },
+    { id: 'cat-personal', name: 'Consulting & Personal' },
+    { id: 'cat-prompt-engineering', name: 'Prompt Engineering & Agents' },
+    { id: 'cat-uncategorized', name: 'Uncategorized / Review' },
   ]
   const prompts: PromptRepositoryPrompt[] = [
     ...promptVersions.map((prompt) => ({
