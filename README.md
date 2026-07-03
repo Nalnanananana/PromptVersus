@@ -2,9 +2,9 @@
 
 # PromptVersus
 
-**Don't just tell whether a prompt is good — automatically make it better.**
+**An open-source workbench that evaluates, compares, and auto-optimizes LLM prompts.**
 
-An open-source workbench to evaluate, compare, and auto-optimize your prompts. Bring your own API key, let one model answer and a second model score it, then let PromptVersus iterate toward the best prompt — all local-first, with your keys and data never leaving your machine.
+Bring your own API key: one model answers, a second model scores the answer, and PromptVersus iterates toward the best prompt. Everything runs local-first, so your keys and data never leave your machine.
 
 [English](./README.md) · [简体中文](./README.zh-CN.md)
 
@@ -22,18 +22,18 @@ Prompt engineering is hard to measure. You tweak a prompt, the answer "feels" be
 
 - **Target model** answers a standard question using your prompt.
 - **Judge model** scores that answer with a structured rubric (per-dimension scores, summary, suggestions).
-- The score reflects **how well your prompt guided the model** — not just whether the answer looks fluent.
+- The score reflects **how well your prompt guided the model**, measured against the rubric — surface fluency alone does not earn points.
 - **Optimizer model** reads the deductions and rewrites the prompt, then the whole thing runs again — round after round — until the best version emerges.
 
-If your prompt is vague, the score drops. If it is well-engineered, the score reflects that. And instead of stopping at a number, PromptVersus can iterate toward a better prompt on its own.
+A vague prompt scores low; a well-engineered one scores high. PromptVersus goes one step further and iterates toward a stronger prompt on its own.
 
 ## Features
 
-- **🔄 Auto-optimization loop (flagship)** — this is the core idea: let the model improve your prompt for you. The target model answers, the judge scores and explains the deductions, and an optimizer model rewrites the prompt from that feedback. It repeats this across multiple rounds and automatically keeps the highest-scoring version — not just the last one. Round budget and abort are built in.
+- **🔄 Auto-optimization loop (flagship)** — the core of PromptVersus: let the model improve your prompt for you. The target model answers, the judge scores and explains the deductions, and an optimizer model rewrites the prompt from that feedback. It repeats across multiple rounds and keeps whichever version scored highest across all of them. Round budget and manual abort are built in.
 - **🎯 Two-model, prompt-aware evaluation** — a target model produces an answer and a judge model returns a structured JSON verdict (total score, level, per-dimension breakdown, summary, and suggestions). The judge scores *how well your prompt guided the model*, so a fluent answer from a vague prompt does not get a free high score.
 - **📊 Stability check** — run the same prompt several times (repeatable testing) and see the score spread. Tells you whether a good result was real or just luck.
 - **⚔️ Prompt A/B versus** — run two prompts on the same question head to head and read the exact score delta.
-- **🗂️ Prompt Library & Question Bank — your curated, reusable test suite.** Save the prompts and questions you find effective into categorized repositories, then **one-click import** any of them straight into the workbench to test immediately. **Pin** your best ones to the top, search across categories, import/export as JSON/TXT, and restore mistakes from the recycle bin. Your library grows into a battle-tested asset instead of scattered snippets.
+- **🗂️ Prompt Library & Question Bank — your curated, reusable test suite.** Save the prompts and questions you find effective into categorized repositories, then **one-click import** any of them straight into the workbench to test immediately. **Pin** your best ones to the top, search across categories, import/export as JSON/TXT, and restore items from the recycle bin. Over time your library becomes a battle-tested collection you can rerun any time.
 - **🔌 Bring your own provider** — works with any OpenAI-compatible endpoint, plus Anthropic, Gemini, and DeepSeek adapters. A built-in Mock Provider lets you try every feature with zero cost and no API key.
 - **🔒 Local-first & private** — prompts, questions, and evaluation history live in your browser's `localStorage`. API keys are sent only with the outgoing evaluation request and are never persisted.
 - **📁 History & reports** — every run and optimization is archived locally; filter, sort, and compare runs of the same prompt over time.
@@ -62,7 +62,7 @@ Evaluation Focus ─────────────────────
 
 - The **standard question** is treated as pure input material. What to *do* with it is decided entirely by your prompt.
 - The **evaluation focus** is sent only to the judge model, never to the target model, so it cannot leak the rubric to the model being tested.
-- The judge returns strict JSON; malformed output is rejected rather than silently scored.
+- The judge returns strict JSON. Malformed output is rejected outright, so a broken response never turns into a misleading score.
 
 The auto-optimization loop wraps this cycle and drives it forward on its own:
 
@@ -73,7 +73,7 @@ The auto-optimization loop wraps this cycle and drives it forward on its own:
         ▲                                                        │
         │                                                        ▼
   Optimizer Model ◄────────── rewrite from feedback ◄─── keep best-scoring version
-        (repeat until the round budget is reached — the best prompt wins, not the last)
+        (repeats until the round budget is reached; the highest-scoring prompt wins)
 ```
 
 ## Screenshots
