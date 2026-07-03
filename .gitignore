@@ -1,0 +1,23 @@
+# Dependencies
+node_modules
+
+# Next.js build output
+.next
+out
+dist
+
+# Test coverage
+coverage
+
+# Environment variables (keep .env.example if present)
+.env
+.env.*
+!.env.example
+
+# TypeScript / Next.js generated files
+tsconfig.tsbuildinfo
+next-env.d.ts
+
+# OS / editor cruft
+.DS_Store
+*.log

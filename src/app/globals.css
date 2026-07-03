@@ -1,0 +1,629 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+/* ================================================================
+   Tailwind v4 @theme — 将 CSS 变量映射为 Tailwind 颜色工具类
+   使得 bg-surface / text-text-primary / border-border 等可用
+   ================================================================ */
+
+@theme {
+  --color-ink:           var(--ink);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted:    var(--text-muted);
+  --color-paper:         var(--paper);
+  --color-paper-soft:    var(--paper-soft);
+  --color-paper-card:    var(--paper-card);
+  --color-outline:       var(--outline);
+  --color-outline-strong: var(--outline-strong);
+  --color-orange:        var(--orange);
+  --color-orange-deep:   var(--orange-deep);
+  --color-orange-bg:     var(--orange-bg);
+  --color-mint:          var(--mint);
+  --color-mint-bg:       var(--mint-bg);
+  --color-sky:           var(--sky);
+  --color-sky-bg:        var(--sky-bg);
+  --color-lavender:      var(--lavender);
+  --color-lavender-bg:   var(--lavender-bg);
+  --color-rose:          var(--rose);
+  --color-rose-bg:       var(--rose-bg);
+
+  /* 圆角刻度覆盖：让 Tailwind 的 rounded-lg/xl/2xl/3xl 整体收敛到 Linear 尺度，
+     半自动收敛组件里散落的大圆角，减少逐处手改。 */
+  --radius-lg:    8px;
+  --radius-xl:    10px;
+  --radius-2xl:   12px;
+  --radius-3xl:   14px;
+}
+
+/* ================================================================
+   PromptVersus — 全局样式
+   遵循 tokens.css 变量体系
+   ================================================================ */
+
+/* ---- 全局重置 ---- */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--font-body);
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- 标题统一用 Fredoka ---- */
+h1, h2, h3, h4, h5, h6,
+.brand-title,
+.metric-value,
+.ui-card-title,
+.prompt-category-button,
+.btn-label {
+  font-family: var(--font-heading);
+}
+
+a { color: inherit; text-decoration: none; }
+
+::selection {
+  color: var(--ink);
+  background: var(--mint);
+}
+
+/* ================================================================
+   布局
+   ================================================================ */
+
+.glass-grid {
+  min-height: 100vh;
+  background: var(--paper);
+}
+
+.app-layout { min-height: 100vh; }
+
+.sidebar-panel {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 20;
+  display: flex;
+  width: 224px;
+  height: 100vh;
+  flex-direction: column;
+  padding: 14px;
+  border-right: 1px solid var(--outline);
+  background: var(--paper-soft);
+}
+
+.sidebar-brand {
+  padding: 10px 8px;
+}
+
+.brand-title {
+  margin: 0;
+  color: var(--ink);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.nav-list {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background var(--duration-fast) var(--ease-smooth),
+              color var(--duration-fast) var(--ease-smooth);
+}
+
+.nav-link:hover {
+  background: #f4f4f5;
+  color: var(--ink);
+}
+
+.nav-link-active {
+  background: #f4f4f5;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.app-main {
+  min-height: 100vh;
+  padding: 24px 24px 40px 256px;
+  background: var(--paper);
+}
+
+.page-container {
+  width: min(1480px, 100%);
+  margin: 0 auto;
+}
+
+/* ================================================================
+   卡片 — Claymorphism 双阴影
+   ================================================================ */
+
+.metric-card,
+.ui-card {
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-xl);
+  background: var(--paper);
+  box-shadow: var(--shadow-soft);
+  transition: box-shadow var(--duration-fast) var(--ease-smooth),
+              border-color var(--duration-fast) var(--ease-smooth);
+}
+
+.metric-card:hover,
+.ui-card:hover {
+  box-shadow: var(--shadow-soft-md);
+  border-color: #d4d4d8;
+}
+
+.metric-card {
+  min-height: 96px;
+  padding: var(--space-4);
+}
+
+.metric-label {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.metric-value {
+  margin: 6px 0 0;
+  color: var(--ink);
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.ui-card {
+  padding: 20px;
+}
+
+.ui-card-title {
+  margin: 0;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.ui-card-desc {
+  margin: 5px 0 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.55;
+  font-weight: 400;
+}
+
+/* ================================================================
+   徽章 — 药丸风格
+   ================================================================ */
+
+.ui-badge {
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-full);
+  background: var(--paper-soft);
+  color: var(--text-secondary);
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+/* ================================================================
+   Sticker Clay 基础按钮 — 分类栏、卡片操作区
+   ================================================================ */
+
+.prompt-category-button,
+.prompt-category-add button,
+.prompt-card-actions button,
+.prompt-card-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background var(--duration-fast) var(--ease-smooth),
+              border-color var(--duration-fast) var(--ease-smooth),
+              color var(--duration-fast) var(--ease-smooth);
+}
+
+.prompt-category-button:hover,
+.prompt-category-add button:hover,
+.prompt-card-actions button:hover,
+.prompt-card-actions a:hover {
+  background: #f4f4f5;
+  color: var(--ink);
+}
+
+.prompt-category-button-active {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+
+.prompt-danger-button,
+.prompt-category-add .prompt-danger-button,
+.prompt-card-actions .prompt-danger-button {
+  background: var(--paper);
+  color: var(--rose);
+  border-color: var(--outline);
+}
+
+.prompt-danger-button:hover,
+.prompt-category-add .prompt-danger-button:hover,
+.prompt-card-actions .prompt-danger-button:hover {
+  background: var(--rose-bg);
+  color: var(--rose);
+  border-color: #fecaca;
+}
+
+/* ================================================================
+   Sticker Clay 组件 — 粗描边 + 硬投影 + 奶油面板
+   ================================================================ */
+
+/* 卡片 — 细中性边 + 柔和阴影 */
+.clay-card {
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-xl);
+  background: var(--paper);
+  box-shadow: var(--shadow-soft);
+  transition: box-shadow var(--duration-base) var(--ease-smooth),
+              border-color var(--duration-base) var(--ease-smooth);
+}
+
+.clay-card:hover {
+  box-shadow: var(--shadow-soft-md);
+  border-color: #d4d4d8;
+}
+
+/* 输入框 — 细边 + 焦点环 */
+.clay-input {
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-md);
+  background: #fff;
+  color: var(--ink);
+  outline: none;
+  transition: border-color var(--duration-fast) var(--ease-smooth),
+              box-shadow var(--duration-fast) var(--ease-smooth);
+}
+
+.clay-input:focus {
+  border-color: var(--outline-strong);
+  box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.08);
+}
+
+.clay-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* 分隔线 — 细实线 */
+.clay-divider {
+  height: 0;
+  border: none;
+  border-top: 1px solid var(--outline);
+  margin: 0;
+}
+
+/* 主按钮 — 近黑实心（关键 CTA 由组件覆盖为橙色） */
+.sticker-button {
+  border: 1px solid var(--outline-strong);
+  border-radius: var(--radius-md);
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-smooth),
+              box-shadow var(--duration-fast) var(--ease-smooth),
+              opacity var(--duration-fast) var(--ease-smooth);
+}
+
+.sticker-button:hover {
+  background: #27272a;
+  box-shadow: var(--shadow-soft-md);
+}
+
+.sticker-button:active {
+  background: #18181b;
+}
+
+.sticker-button:disabled {
+  background: var(--paper-soft);
+  color: var(--text-muted);
+  border-color: var(--outline);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* 关键 CTA — 橙色实心（品牌记忆点，仅用于最重要的主操作） */
+.sticker-button-cta {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #fff;
+}
+
+.sticker-button-cta:hover {
+  background: var(--orange-deep);
+}
+
+.sticker-button-cta:active {
+  background: var(--orange-deep);
+}
+
+.sticker-button-cta:disabled {
+  background: var(--paper-soft);
+  border-color: var(--outline);
+  color: var(--text-muted);
+}
+
+/* ---- 背景装饰：极淡静态，不动画（Linear 风克制） ---- */
+
+.float-blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.05;
+}
+
+/* ================================================================
+   分类栏
+   ================================================================ */
+
+.prompt-category-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  padding: 10px;
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-lg);
+  background: var(--paper-soft);
+  box-shadow: var(--shadow-soft);
+}
+
+.prompt-category-add {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+
+/* ================================================================
+   表单元素
+   ================================================================ */
+
+.prompt-category-add input,
+.prompt-card-title-input,
+.prompt-card-content-input,
+.prompt-card-focus-input {
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  color: var(--ink);
+  outline: none;
+  transition: border-color var(--duration-fast) var(--ease-smooth),
+              box-shadow var(--duration-fast) var(--ease-smooth);
+}
+
+.prompt-category-add input:focus,
+.prompt-card-title-input:focus,
+.prompt-card-content-input:focus,
+.prompt-card-focus-input:focus {
+  border-color: var(--outline-strong);
+  box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.08);
+}
+
+.prompt-category-add input {
+  width: 140px;
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+.prompt-card-title-input {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 12px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.prompt-card-content-input {
+  flex: 1;
+  width: 100%;
+  margin-top: 10px;
+  resize: none;
+  padding: 10px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.prompt-card-focus-input {
+  width: 100%;
+  min-height: 42px;
+  margin-top: var(--space-2);
+  resize: none;
+  padding: 8px 10px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+input,
+select,
+textarea {
+  color-scheme: inherit;
+}
+
+/* ================================================================
+   Prompt 卡片网格
+   ================================================================ */
+
+.prompt-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: var(--space-4);
+}
+
+.prompt-card-fixed {
+  display: flex;
+  height: 272px;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-xl);
+  background: var(--paper);
+  box-shadow: var(--shadow-soft);
+  padding: var(--space-4);
+  transition: box-shadow var(--duration-fast) var(--ease-smooth),
+              border-color var(--duration-fast) var(--ease-smooth);
+}
+
+.prompt-card-fixed:hover {
+  box-shadow: var(--shadow-soft-md);
+  border-color: #d4d4d8;
+}
+
+.prompt-card-fixed h2 {
+  display: -webkit-box;
+  min-height: 44px;
+  margin: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.prompt-card-fixed p {
+  display: -webkit-box;
+  flex: 1;
+  margin: 10px 0 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 7;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+
+.prompt-card-actions {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+.prompt-card-actions a {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ================================================================
+   评分关注点标签
+   ================================================================ */
+
+.question-focus-list {
+  display: flex;
+  min-height: 26px;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+.question-focus-list span {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-full);
+  background: var(--paper-soft);
+  color: var(--text-secondary);
+  padding: 0 10px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* ================================================================
+   响应式
+   ================================================================ */
+
+@media (max-width: 1180px) {
+  .sidebar-panel {
+    position: static;
+    width: auto;
+    height: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--outline);
+  }
+
+  .nav-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .app-main {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 720px) {
+  .nav-list {
+    grid-template-columns: 1fr;
+  }
+
+  .app-main {
+    padding: 14px;
+  }
+
+  .prompt-card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ================================================================
+   动效偏好
+   ================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,89 @@
+/* ================================================================
+   PromptVersus — 设计 Token
+   体系: Linear 专业风 (细中性描边 + 柔和阴影 + 纯白面板 + 克制强调)
+   说明: 变量名保持稳定,仅调整取值,使全站消费者(@theme 映射与组件类)
+         自动接管新的中性色调,无需逐个改颜色引用。
+   ================================================================ */
+
+/* ====== 色板（亮色，当前唯一激活主题） ====== */
+:root {
+  color-scheme: light;
+
+  /* ---- 纸张/墨水 ---- */
+  --ink:               #18181b;   /* zinc-900 主文本/主按钮 */
+  --text-secondary:    #52525b;   /* zinc-600 次要文本 */
+  --text-muted:        #71717a;   /* zinc-500 弱化文本 */
+  --paper:             #ffffff;   /* 页面底：纯白 */
+  --paper-soft:        #fafafa;   /* zinc-50 面板/卡片 */
+  --paper-card:        #fafafa;
+  --outline:           #e4e4e7;   /* zinc-200 常规细边 */
+  --outline-strong:    #18181b;   /* 焦点/选中/主按钮描边 */
+  --outline-width:     1px;
+
+  /* ---- 强调色（大幅收敛，仅关键处使用） ---- */
+  --orange:            #f97316;   /* 关键 CTA / 分数记忆点 */
+  --orange-deep:       #ea580c;
+  --orange-bg:         rgba(249, 115, 22, 0.08);
+  /* 语义色（原糖果色降饱和为浅底+语义用途） */
+  --mint:              #16a34a;   /* success 前景绿 */
+  --mint-bg:           #f0fdf4;   /* success 浅底 */
+  --sky:               #2563eb;   /* info 前景蓝 */
+  --sky-bg:            #eff6ff;   /* info 浅底 */
+  --lavender:          #7c7cff;   /* accent 紫 */
+  --lavender-bg:       #f5f3ff;
+  --rose:              #dc2626;   /* danger 前景红 */
+  --rose-bg:           #fef2f2;   /* danger 浅底 */
+
+  /* ---- 柔和阴影（替代硬投影） ---- */
+  --shadow-soft:       0 1px 2px rgba(24, 24, 27, 0.05), 0 1px 1px rgba(24, 24, 27, 0.04);
+  --shadow-soft-md:    0 4px 12px rgba(24, 24, 27, 0.07);
+  /* 旧变量名保留以兼容现有消费者，指向柔和阴影 */
+  --shadow-sticker:    var(--shadow-soft-md);
+  --shadow-sticker-sm: var(--shadow-soft);
+  --shadow-pressed:    0 1px 1px rgba(24, 24, 27, 0.06);
+
+  /* ---- 圆角 ---- */
+  --radius-sticker:    12px;
+  --radius-pill:       999px;
+}
+
+/* ====== 字体族 ====== */
+:root {
+  --font-heading:  'Fredoka', var(--font-fredoka, 'Fredoka'), 'PingFang SC', 'Microsoft YaHei UI', sans-serif;
+  --font-body:     'Nunito', var(--font-nunito, 'Nunito'), 'PingFang SC', 'Microsoft YaHei UI', sans-serif;
+  --font-mono:     'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+}
+
+/* ====== 间距系统 ====== */
+:root {
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-5:   20px;
+  --space-6:   24px;
+  --space-8:   32px;
+  --space-10:  40px;
+  --space-12:  48px;
+}
+
+/* ====== 圆角系统 ====== */
+:root {
+  --radius-sm:     6px;
+  --radius-md:     8px;
+  --radius-lg:     10px;
+  --radius-xl:     12px;
+  --radius-full:   9999px;
+}
+
+/* ====== 动效 Token ====== */
+:root {
+  --ease-bounce:   cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-spring:   cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth:   cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast:  150ms;
+  --duration-base:  250ms;
+  --duration-slow:  400ms;
+  --scale-hover:    1.015;
+  --scale-press:    0.965;
+}
